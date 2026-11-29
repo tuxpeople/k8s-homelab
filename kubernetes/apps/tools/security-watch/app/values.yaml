@@ -119,7 +119,7 @@ controllers:
       app:
         image:
           repository: docker.io/alpine/k8s
-          tag: 1.37.2
+          tag: 1.37.3
         command: ["/bin/bash", "-c"]
         args:
           - |
