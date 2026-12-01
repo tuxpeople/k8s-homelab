@@ -4,7 +4,7 @@ This repository follows the **Homelab Layered Documentation Architecture** to ke
 
 ## Complete Strategy
 
-- **Master document**: `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Personal/📚 Wissen/🏠 Persönlich/🎨 Hobbys/Homelab/Documentation Strategy.md`
+- **Master document**: `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Personal/📚 Wissen/💻 IT/Homelab/Architektur/Documentation Strategy.md`
 - In Obsidian use the shortcut `[[Documentation Strategy]]`.
 
 ## Quick Reference
@@ -24,7 +24,7 @@ This repository follows the **Homelab Layered Documentation Architecture** to ke
 - **Cross-System Architecture**: How this cluster integrates with Proxmox, NAS, networking
 - **Decision Records**: Why Talos over K3s, why FluxCD, technology choices
 - **Application Purpose**: What services run and why they exist (business logic)
-- **Service Inventory**: Complete list of apps with their purposes and integrations
+- **Service Inventory**: `🏠 Homelab/30-Betrieb/Services/Applikationsübersicht.md`, one row per app (purpose, access, source, criticality)
 - **Disaster Recovery Strategy**: High-level backup philosophy and cross-system dependencies
 - **Network Topology**: Complete homelab networking (VLANs, DNS, firewall rules)
 - **Future Ideas**: Planned features, architectural improvements, wishlist
@@ -66,11 +66,12 @@ Otherwise: keep it here.
 
 **For complete homelab infrastructure documentation**, see Obsidian vault:
 
-**Location:** `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Personal/📚 Wissen/🏠 Persönlich/🎨 Hobbys/Homelab/`
+**Location:** `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Personal/🏠 Homelab/` (decision records: `📚 Wissen/💻 IT/Homelab/Decisions/`)
 
 **Key Documents:**
-- `README.md` - Homelab Hub and navigation center
-- `Services/☸️ Kubernetes Cluster - Talos - Turing Pi.md` - This cluster's overview
+- `00-Start/README.md` - Homelab Hub and navigation center
+- `30-Betrieb/Services/Applikationsübersicht.md` - Every application and service with access, host, source and criticality
+- `30-Betrieb/Services/Kubernetes/☸️ Kubernetes Cluster - Talos - Turing Pi.md` - This cluster's overview
 - `Infrastructure/` - Cross-system architecture and hardware
 - `Operations/` - Backup strategy, disaster recovery, maintenance
 - `Decisions/` - Technology choice documentation
@@ -84,13 +85,14 @@ Otherwise: keep it here.
 - Automation workflows are modified
 
 ### Update Obsidian when:
+- Applications are added, moved or removed (row in the Applikationsübersicht)
 - New architectural decisions are made
 - Services change purpose or integration points
 - Cross-system dependencies are added/removed
 - Future ideas need capturing
 
 ### Sync Points
-- Service inventory: `docs/services/` (technical) ↔️ Obsidian `Services/` (conceptual)
+- Service inventory: `docs/services/` (technical) ↔️ Obsidian Applikationsübersicht (all apps)
 - Architecture: `docs/architecture.png` (cluster) ↔️ Obsidian (homelab-wide)
 - Runbooks: `docs/runbooks.md` (procedures) ↔️ Obsidian (lessons learned)
 
