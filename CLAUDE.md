@@ -585,7 +585,7 @@ When making ANY changes to this repository, you MUST check and update documentat
 **If YES to any question → Update relevant documentation files FIRST**
 
 ### Special Cases Requiring Documentation:
-- Adding/removing applications in kubernetes/apps/ → Update CLAUDE.md + docs/services/applications-*.md
+- Adding/removing applications in kubernetes/apps/ → Update CLAUDE.md + docs/services/applications-*.md + the row in the Obsidian Applikationsübersicht (`🏠 Homelab/30-Betrieb/Services/Applikationsübersicht.md`)
 - Modifying Taskfile.yaml or .taskfiles/ → Update CLAUDE.md + docs/automation.md
 - Changes to networking (IPs, domains, ingress classes) → Update CLAUDE.md + docs/networking.md
 - New GitHub Actions workflows → Update CLAUDE.md + docs/automation.md
@@ -610,15 +610,16 @@ This prevents confusion and ensures future Claude Code sessions have accurate gu
 
 **For complete homelab infrastructure documentation**, see Obsidian vault:
 
-**Location:** `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Personal/📚 Wissen/🏠 Persönlich/🎨 Hobbys/Homelab/`
+**Location:** `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Personal/🏠 Homelab/` (decision records: `📚 Wissen/💻 IT/Homelab/Decisions/`)
 
 **Key Documents:**
-- `README.md` - Homelab Hub and navigation center
-- `Services/☸️ Kubernetes Cluster - Talos - Turing Pi.md` - This cluster's overview and integration
+- `00-Start/README.md` - Homelab Hub and navigation center
+- `30-Betrieb/Services/Applikationsübersicht.md` - Every application and service with access, host, source and criticality
+- `30-Betrieb/Services/Kubernetes/☸️ Kubernetes Cluster - Talos - Turing Pi.md` - This cluster's overview and integration
 - `Infrastructure/` - Cross-system architecture (Proxmox, NAS, networking)
 - `Operations/` - Backup strategy, disaster recovery, maintenance schedules
 - `Decisions/` - Technology choices and architectural decisions (Why Talos? Why FluxCD?)
-- `Documentation Strategy.md` - Complete layered documentation architecture
+- `📚 Wissen/💻 IT/Homelab/Architektur/Documentation Strategy.md` - Complete layered documentation architecture
 
 **What Belongs Where:**
 - **This Repository**: Technical implementation (manifests, configs, commands, runbooks)
