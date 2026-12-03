@@ -63,7 +63,7 @@ controllers:
       litestream:
         image: &litestream
           repository: docker.io/litestream/litestream
-          tag: 0.5.18
+          tag: 0.5.19
         args: ["replicate"]
         env: &litestreamEnv
           LITESTREAM_ACCESS_KEY_ID:
