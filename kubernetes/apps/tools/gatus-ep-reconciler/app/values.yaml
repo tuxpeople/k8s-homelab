@@ -15,7 +15,7 @@ controllers:
       main:
         image:
           repository: registry.eighty-three.me/tuxpeople/debugcontainer
-          tag: 4.1.5
+          tag: 4.1.6
         command:
           - /bin/sh
           - /scripts/reconcile.sh
