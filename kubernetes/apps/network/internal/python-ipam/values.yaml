@@ -7,7 +7,7 @@ controllers:
       app:
         image:
           repository: registry.eighty-three.me/tuxpeople/python-ipam
-          tag: 1.9.2
+          tag: 1.9.4
         env:
           DATABASE_URL: "sqlite:////data/ipam.db"
           API_TOKENS:
