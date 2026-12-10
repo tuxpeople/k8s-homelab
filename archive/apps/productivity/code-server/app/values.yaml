@@ -10,7 +10,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/linuxserver/code-server
-          tag: 4.146.0@sha256:296e61d7067ce03fdf6c5824e03b07de0ca87e0fa8709097d610eb9e36145190
+          tag: 4.149.1@sha256:d3501ed68e463a6a30ab074d755ea267e0b69b1fc47f0a761f8da46da8a432ec
         env:
           TZ: ${TIMEZONE}
           PUID: 911
