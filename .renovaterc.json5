@@ -103,6 +103,16 @@
       ignoreTests: false,
     },
     {
+      description: 'Automerge minor updates once CI is green (trial since 2026-12). Not for 0.x versions, where a minor bump can break.',
+      matchUpdateTypes: [
+        'minor',
+      ],
+      matchCurrentVersion: '!/^v?0\\./',
+      automerge: true,
+      automergeType: 'pr',
+      ignoreTests: false,
+    },
+    {
       description: 'Cert-Manager Group',
       groupName: 'Cert-Manager',
       matchDatasources: [
