@@ -43,17 +43,17 @@
 
 - **Pfad**: `kubernetes/apps/productivity/linkding-mcp`.
 - **Zweck**: Read-only MCP-Server ([si-essence/linkding-mcp](https://github.com/si-essence/linkding-mcp)), Streamable HTTP auf Port 3000.
-- **Image**: `ghcr.io/tuxpeople/linkding-mcp`, mit Upstream-Commit als Tag. Der Workflow `build-linkding-mcp.yaml` baut AMD64 und ARM64.
+- **Image**: `ghcr.io/tuxpeople/linkding-mcp`, mit Upstream-Commit als Tag. Der Build (AMD64/ARM64) erfolgt in [oci-containers](https://github.com/tuxpeople/oci-containers/tree/main/images/linkding-mcp).
 - **Secrets**: Linkding unter Settings → Integrations: API-Token erzeugen. In OpenBao (Namespace `homelab`, KV-Mount `kv`) unter
   `k8s/turingpi/productivity/linkding-mcp` das Feld `LINKDING_API_TOKEN` hinterlegen. Kein Token in Git oder im Image speichern.
 - **Netzwerk**: Direkter Zugriff auf den Linkding-Service per API-Token, ohne Authelia. Kein Ingress; NetworkPolicy verweigert Pod-Ingress.
   Der MCP-Endpunkt hat keine eigene Authentifizierung. Nicht ohne authentifizierenden Gateway freigeben.
-- **Runbook**: Nach Merge den Image-Build abwarten (oder Workflow manuell starten). Das Image muss über den vorhandenen GHCR-Pull-Secret
+- **Runbook**: Vor Merge das Image in `oci-containers` bauen und publizieren lassen. Das Image muss über den vorhandenen GHCR-Pull-Secret
   lesbar sein. Danach `flux reconcile kustomization linkding-mcp --with-source -n productivity`.
 - **Lokaler Zugriff**: `kubectl -n productivity port-forward svc/linkding-mcp 3000:3000`.
   MCP-Client auf `http://127.0.0.1:3000/mcp` (Streamable HTTP) konfigurieren; `curl -fsS http://127.0.0.1:3000/health` testet den Prozess.
   Die NetworkPolicy blockiert regulären Pod-Ingress; den Port-Forward mit lokalem Kubernetes-Zugang prüfen.
-- **Updates**: Upstream-Commit im Build-Workflow und im Image-Tag in `values.yaml` gemeinsam aktualisieren. Kein automatischer Upstream-Bump.
+- **Updates**: Upstream-Pin in `oci-containers/images/linkding-mcp/get-version.sh` prüfen und aktualisieren; nach Publikation den Image-Tag in `values.yaml` anpassen. Kein automatischer Upstream-Bump.
 
 ## Obsidian (**aktiv**)
 - **Pfad**: `kubernetes/apps/productivity/obsidian`.

@@ -15,7 +15,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/tuxpeople/linkding-mcp
-          tag: sha-0e8bb0b7c845cc17f038c1ad9aff2195594b3457
+          tag: git-0e8bb0b7c845cc17f038c1ad9aff2195594b3457
         env:
           LINKDING_URL: http://linkding.productivity.svc.cluster.local:9090
           LINKDING_API_TOKEN:
