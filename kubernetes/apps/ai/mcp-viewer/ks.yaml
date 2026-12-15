@@ -9,15 +9,6 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
-  dependsOn:
-    - name: external-secrets-secretstores
-      namespace: security
-    - name: kyverno-policies
-      namespace: security
-    # - name: ollama
-    #   namespace: ai
-    - name: democratic-csi-iscsi
-      namespace: storage
   interval: 1h
   path: ./kubernetes/apps/ai/mcp-viewer/app
   prune: true
