@@ -8,3 +8,4 @@ components:
   - ../../components/openbao
 resources:
   - ./open-webui/ks.yaml
+  - ./mcp-viewer/ks.yaml
