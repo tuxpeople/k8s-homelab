@@ -22,7 +22,7 @@ spec:
     remediation:
       retries: 5
       remediateLastFailure: true
-      cleanupOnFail: true
+    cleanupOnFail: true
   valuesFrom:
     - kind: ConfigMap
       name: linkding-mcp-values
