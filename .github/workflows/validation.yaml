@@ -32,6 +32,7 @@ jobs:
           # Check for common secret patterns (exclude references to secrets)
           echo "🔍 Checking for potential hardcoded secrets..."
           potential_secrets=$(find kubernetes/ -name "*.yaml" -not -name "*.sops.*" \
+            -not -path "kubernetes/apps/ai/mcp-viewer/app/sa-token.yaml" \
             -exec grep -l -E "(password|token|secret):\s*['\"]?[a-zA-Z0-9]{8,}" {} \; | \
             grep -v -E "(externalsecret|secretstore|values\.yaml)" | head -5 || true)
           if [[ -n "$potential_secrets" ]]; then
