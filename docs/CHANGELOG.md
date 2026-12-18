@@ -8,6 +8,8 @@
   und Git-Sync-Deploy-Key per ExternalSecret und Init-Skript eingebunden. Renovate erkennt
   linuxserver-Tags (`-lsNN`) jetzt per Regex-Versioning. Siehe
   [Productivity-Apps](services/applications-productivity.md#obsidian-aktiv).
+- Obsidian-Init-ConfigMap von der Flux-Variablensubstitution ausgenommen
+  (`kustomize.toolkit.fluxcd.io/substitute: disabled`), da das Shell-Skript `${VAR}` verwendet.
 
 ## 2026-11-21
 
