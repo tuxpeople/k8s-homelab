@@ -13,6 +13,10 @@ configMapGenerator:
   - name: obsidian-init
     files:
       - ./resources/90-git-ssh.sh
+    options:
+      annotations:
+        # Shell script uses ${VAR}; keep Flux postBuild envsubst away from it
+        kustomize.toolkit.fluxcd.io/substitute: disabled
 labels:
   - includeSelectors: true
     pairs:
