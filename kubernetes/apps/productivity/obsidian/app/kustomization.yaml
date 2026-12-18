@@ -5,10 +5,14 @@ kind: Kustomization
 resources:
   - ./helmrelease.yaml
   - ./pvc.yaml
+  - ./externalsecret.yaml
 configMapGenerator:
   - name: obsidian-values
     files:
       - values.yaml
+  - name: obsidian-init
+    files:
+      - ./resources/90-git-ssh.sh
 labels:
   - includeSelectors: true
     pairs:

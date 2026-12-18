@@ -72,6 +72,17 @@
       pinDigests: false,
     },
     {
+      description: 'linuxserver.io tags (v1.2.3-ls45): the -lsNN build counter is part of the version, not a compatibility suffix',
+      matchDatasources: [
+        'docker',
+      ],
+      matchPackageNames: [
+        '/^lscr\\.io\\/linuxserver\\//',
+        '/^ghcr\\.io\\/linuxserver\\//',
+      ],
+      versioning: 'regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<build>\\d+)$',
+    },
+    {
       description: 'Pin Python to <3.14 for mise',
       matchManagers: [
         'mise',
