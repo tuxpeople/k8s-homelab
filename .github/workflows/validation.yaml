@@ -23,16 +23,32 @@ jobs:
         run: |
           echo "🔍 Checking for unencrypted secrets..."
 
-          # Check for actual Secret resources (not just references)
-          if find kubernetes/ -name "*.yaml" -not -name "*.sops.*" -exec grep -lE "^kind: Secret[[:space:]]*$" {} \; | grep -v "/tmp/"; then
+          # Parse each YAML document instead of matching Secret-prefixed kinds.
+          # The runner provides yq (v4) and jq.
+          # Only allow controller-generated ServiceAccount token Secrets without
+          # data/stringData. Never exempt a whole file from validation.
+          unencrypted_secrets=$(set -o pipefail; find kubernetes/ -type f \
+            \( -name "*.yaml" -o -name "*.yml" \) -not -name "*.sops.*" -not -path "*/tmp/*" -print0 | \
+            xargs -0 -r yq eval -N -o=json -I=0 \
+              'select(tag == "!!map") | select(.kind == "Secret") | {"file": filename, "resource": .}' | \
+            jq -r '
+              select(.resource | (
+                .apiVersion == "v1" and
+                .type == "kubernetes.io/service-account-token" and
+                (.metadata.annotations["kubernetes.io/service-account.name"] | type == "string" and length > 0) and
+                (.data == null or .data == {}) and
+                (.stringData == null or .stringData == {})
+              ) | not) | .file
+            ' | sort -u)
+          if [[ -n "$unencrypted_secrets" ]]; then
             echo "❌ Found unencrypted Secret resources. All secrets should use .sops.yaml extension."
+            echo "$unencrypted_secrets"
             exit 1
           fi
 
           # Check for common secret patterns (exclude references to secrets)
           echo "🔍 Checking for potential hardcoded secrets..."
           potential_secrets=$(find kubernetes/ -name "*.yaml" -not -name "*.sops.*" \
-            -not -path "kubernetes/apps/ai/mcp-viewer/app/sa-token.yaml" \
             -exec grep -l -E "(password|token|secret):\s*['\"]?[a-zA-Z0-9]{8,}" {} \; | \
             grep -v -E "(externalsecret|secretstore|values\.yaml)" | head -5 || true)
           if [[ -n "$potential_secrets" ]]; then
