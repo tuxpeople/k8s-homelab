@@ -7,14 +7,16 @@ controllers:
       app:
         image:
           repository: lscr.io/linuxserver/obsidian
-          tag: v1.6.3-ls12
+          tag: v1.15.1-ls157
         resources:
           requests:
             cpu: 15m
             memory: 259Mi
           limits:
             cpu: 500m
-            memory: 850Mi
+            # Selkies + Electron need more than the old KasmVNC image;
+            # /dev/shm (emptyDir Memory) counts against this limit too
+            memory: 2Gi
 service:
   app:
     controller: obsidian
@@ -48,3 +50,25 @@ persistence:
     type: persistentVolumeClaim
     # Not chart-managed (pvc.yaml), so a helm uninstall cannot delete it
     existingClaim: obsidian-config-v2
+  shm:
+    # Electron/Chromium needs a larger /dev/shm (docker: --shm-size=1gb)
+    type: emptyDir
+    medium: Memory
+    sizeLimit: 1Gi
+    globalMounts:
+      - path: /dev/shm
+  git-ssh:
+    type: secret
+    name: obsidian-git
+    defaultMode: 0400
+    globalMounts:
+      - path: /secrets/obsidian-git
+        readOnly: true
+  init-scripts:
+    # linuxserver runs /custom-cont-init.d/* as root at startup (root-owned, not writable)
+    type: configMap
+    name: obsidian-init
+    defaultMode: 0755
+    globalMounts:
+      - path: /custom-cont-init.d
+        readOnly: true
