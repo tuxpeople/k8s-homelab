@@ -58,7 +58,12 @@
 ## Obsidian (**aktiv**)
 - **Pfad**: `kubernetes/apps/productivity/obsidian`.
 - **Ingress**: `obsidian.${SECRET_DOMAIN}` (external) + Authelia.
+- **Image**: `lscr.io/linuxserver/obsidian` (Selkies-Basis, HTTP-Port 3000 hinter Traefik). Braucht `/dev/shm` (emptyDir im RAM, 1 Gi), das zum Memory-Limit (2 Gi) zählt.
 - **Storage**: PVC 20 Gi (democratic-csi/Synology) für Vault. Backup/Restore über Synology/PVC-Strategie in `docs/backups.md` sicherstellen.
+- **Git-Sync**: Vault `tuxpeople/obsidian-vault-personal` liegt als Klon unter `/config/vaults/personal`, synchronisiert über das Obsidian-Git-Plugin.
+  - Deploy Key (Schreibrecht, nur dieses Repo) via ExternalSecret `obsidian-git` aus OpenBao `k8s/turingpi/productivity/obsidian` (`GIT_SSH_PRIVATE_KEY`, `GIT_USER_EMAIL`).
+  - `resources/90-git-ssh.sh` läuft als linuxserver-`custom-cont-init.d`-Skript bei jedem Start: kopiert den Key nach `/config/.ssh/` (Owner `abc`, 600) und setzt `core.sshCommand`, `user.name`, `user.email`.
+  - Erstmaliges Klonen: `kubectl -n productivity exec -it deploy/obsidian -- s6-setuidgid abc git clone git@github.com:tuxpeople/obsidian-vault-personal.git /config/vaults/personal`.
 - **Monitoring**: Add Gatus check; alert für PVC >80 %.
 - **Runbooks**: Reconcile `flux reconcile kustomization obsidian --with-source -n productivity`. Für Vault-Sync-Probleme Container-Logs prüfen.
 
