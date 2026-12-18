@@ -2,6 +2,13 @@
 
 > Jede inhaltliche Änderung in diesem Verzeichnis benötigt einen Eintrag mit Datum, kurzem Kontext und Referenz auf den Commit/PR.
 
+## 2026-12-18
+
+- Obsidian auf das Selkies-basierte Image `v1.15.1-ls157` aktualisiert (`/dev/shm` und Memory-Limit ergänzt)
+  und Git-Sync-Deploy-Key per ExternalSecret und Init-Skript eingebunden. Renovate erkennt
+  linuxserver-Tags (`-lsNN`) jetzt per Regex-Versioning. Siehe
+  [Productivity-Apps](services/applications-productivity.md#obsidian-aktiv).
+
 ## 2026-11-21
 
 - Gatus-Checks für `paperless-app` (OIDC statt Authelia, erwartet `200`) und `flux-operator`
