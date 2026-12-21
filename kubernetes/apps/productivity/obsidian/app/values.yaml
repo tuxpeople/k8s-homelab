@@ -7,7 +7,7 @@ controllers:
       app:
         image:
           repository: lscr.io/linuxserver/obsidian
-          tag: v1.15.1-ls157
+          tag: v1.15.1-ls158
         resources:
           requests:
             cpu: 15m
