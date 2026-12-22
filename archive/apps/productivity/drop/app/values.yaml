@@ -6,7 +6,7 @@ controllers:
       main:
         image:
           repository: lscr.io/linuxserver/pwndrop
-          tag: 1.0.1-ls174
+          tag: 1.0.1-ls175
         resources:
           limits:
             cpu: 500m
