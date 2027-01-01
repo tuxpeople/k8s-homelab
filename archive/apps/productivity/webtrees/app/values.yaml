@@ -19,7 +19,7 @@ controllers:
       main:
         image:
           repository: docker.io/dtjs48jkt/webtrees
-          tag: 2.2.8
+          tag: 2.2.9
         env:
           DISABLE_SSL: "TRUE"
           PRETTYURLSl: "TRUE"
